@@ -18,6 +18,7 @@ return {
       'clangd',
       'gopls',
       'pyright',
+      'tailwindcss',
     })
   end,
 }

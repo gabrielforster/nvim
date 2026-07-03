@@ -59,6 +59,20 @@ vim.keymap.set('i', '<C-Space>', function()
     vim.lsp.completion.get()
 end)
 
+-- native autotrigger only fires on server triggerCharacters (`.`, `:`...),
+-- so open the menu while typing an identifier too. get() is a no-op when
+-- LSP completion isn't enabled in the buffer.
+autocmd('TextChangedI', {
+    group = RochaGroup,
+    callback = function()
+        if vim.fn.pumvisible() == 1 then return end
+        local col = vim.fn.col('.') - 1
+        if col > 0 and vim.api.nvim_get_current_line():sub(col, col):match('[%w_]') then
+            vim.lsp.completion.get()
+        end
+    end,
+})
+
 vim.keymap.set('i', '<C-y>', function()
     if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ 'selected' }).selected == -1 then
         return '<C-n><C-y>'
