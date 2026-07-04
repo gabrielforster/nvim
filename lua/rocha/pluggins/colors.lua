@@ -5,8 +5,8 @@ function SetColors(color, bg)
   -- color = color or "vscode"
   -- color = color or "kanagawa-dragon"
   -- color = color or "vague"
-  -- color = color or "rose-pine"
-  color = color or "moonfly"
+  -- color = color or "moonfly"
+  color = color or "rose-pine"
   vim.cmd.colorscheme(color)
 
   if bg then
