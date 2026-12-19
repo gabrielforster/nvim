@@ -10,7 +10,6 @@ local function setupMaps(opts)
     vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
     vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
 
-    vim.keymap.set('i', '<C-L>', '<Plug>(copilot-accept-word)')
 end
 
 local augroup = vim.api.nvim_create_augroup
